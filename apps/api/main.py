@@ -53,8 +53,8 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.ALLOWED_ORIGINS,
-    allow_credentials=False if "*" in settings.ALLOWED_ORIGINS else True,
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -87,8 +87,6 @@ def health_check():
 def _ensure_ready() -> tuple[HybridRetriever, MultiModelRouter]:
     if retriever is None or router is None:
         raise HTTPException(status_code=503, detail="Service is still initializing.")
-    if not retriever.chunks:
-        raise HTTPException(status_code=503, detail="Legal corpus not ingested yet. Run ingest/ingest.py.")
     if count_today_requests() >= settings.DAILY_REQUEST_CAP:
         raise HTTPException(status_code=429, detail="Daily demo request cap reached.")
     return retriever, router

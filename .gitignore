@@ -1,0 +1,13 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+chroma_db/
+data/nyaya.db
+data/raw/
+data/processed/
+apps/web/node_modules/
+apps/web/dist/
+.DS_Store

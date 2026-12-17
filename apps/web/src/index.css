@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #08152b;
+  --color-navy-900: #0F2444;
+  --color-navy-800: #17335e;
+  --color-gold-500: #D4A017;
+  --color-gold-400: #e5b83b;
+  --color-gold-100: #fdf6df;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

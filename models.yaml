@@ -1,0 +1,58 @@
+# NYAYA AI - Multi-Model Routing Configuration
+# The user never picks a raw model ID; the router picks based on Mode + Track + Complexity.
+
+routes:
+  intake_classifier:
+    primary:
+      provider: groq
+      model_env: GROQ_QWEN_MODEL
+      fallback_model: qwen/qwen3.8-27b
+    fallback:
+      provider: gemini
+      model_env: GEMINI_FLASH_MODEL
+      fallback_model: gemini-2.5-flash
+    purpose: "Fast structured fact extraction, track classification, and missing-info detection"
+
+  citizen_low_medium:
+    primary:
+      provider: gemini
+      model_env: GEMINI_FLASH_MODEL
+      fallback_model: gemini-2.5-flash
+    fallback:
+      provider: groq
+      model_env: GROQ_FAST_MODEL
+      fallback_model: openai/gpt-oss-20b
+    purpose: "Plain-language citizen guidance with clear next steps"
+
+  advocate_balanced:
+    primary:
+      provider: gemini
+      model_env: GEMINI_FLASH_MODEL
+      fallback_model: gemini-2.5-flash
+    fallback:
+      provider: groq
+      model_env: GROQ_FAST_MODEL
+      fallback_model: openai/gpt-oss-20b
+    purpose: "Balanced statutory + precedent analysis with claimant and defence arguments"
+
+  student_research_deep:
+    primary:
+      provider: gemini
+      model_env: GEMINI_PRO_MODEL
+      fallback_model: gemini-2.5-pro
+    fallback:
+      provider: gemini
+      model_env: GEMINI_FLASH_MODEL
+      fallback_model: gemini-2.5-flash
+    purpose: "Deep constitutional and statutory research with detailed citations"
+
+  verifier_crosscheck:
+    primary:
+      provider: groq
+      model_env: GROQ_QWEN_MODEL
+      fallback_model: qwen/qwen3.8-27b
+    fallback:
+      provider: gemini
+      model_env: GEMINI_FLASH_MODEL
+      fallback_model: gemini-2.5-flash
+    purpose: "Independent cross-model verification of legal claims against retrieved source chunks"

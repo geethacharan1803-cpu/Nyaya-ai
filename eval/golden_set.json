@@ -1,0 +1,17 @@
+[
+  {"id": "G01", "track": "Constitutional", "question": "Right to emergency medical treatment in government hospitals under Article 21", "expected_source": "Paschim Banga", "out_of_scope": false},
+  {"id": "G02", "track": "Constitutional", "question": "Duty of doctors and private hospitals to save life in trauma emergencies before police formalities", "expected_source": "Parmanand Katara", "out_of_scope": false},
+  {"id": "G03", "track": "Constitutional", "question": "Constitutional writ remedies in Supreme Court for violation of fundamental rights", "expected_source": "Article 32", "out_of_scope": false},
+  {"id": "G04", "track": "Constitutional", "question": "Directive principle on State duty to improve public health", "expected_source": "Article 47", "out_of_scope": false},
+  {"id": "G05", "track": "Consumer", "question": "Defective smartphone bought online and marketplace refuses refund", "expected_source": "Consumer Protection", "out_of_scope": false},
+  {"id": "G06", "track": "Consumer", "question": "Limitation period for filing a consumer complaint before District Commission", "expected_source": "Section 69", "out_of_scope": false},
+  {"id": "G07", "track": "Consumer", "question": "Pecuniary jurisdiction of District Consumer Commission up to 50 lakh", "expected_source": "Section 34", "out_of_scope": false},
+  {"id": "G08", "track": "Consumer", "question": "E-commerce grievance officer acknowledgement and resolution timeline", "expected_source": "E-Commerce", "out_of_scope": false},
+  {"id": "G09", "track": "Medical-Civil", "question": "Are paid medical services at private hospitals covered under Consumer Protection Act", "expected_source": "Shantha", "out_of_scope": false},
+  {"id": "G10", "track": "Medical-Civil", "question": "Doctor performed additional surgery without prior informed consent of patient", "expected_source": "Samira Kohli", "out_of_scope": false},
+  {"id": "G11", "track": "Medical-Civil", "question": "Whether expert medical board opinion is mandatory in obvious negligence res ipsa loquitur cases", "expected_source": "Kishan Rao", "out_of_scope": false},
+  {"id": "G12", "track": "Medical-Criminal", "question": "Criminal negligence guidelines for arresting a doctor under Section 106 BNS or 304A IPC", "expected_source": "Jacob Mathew", "out_of_scope": false},
+  {"id": "G13", "track": "Out-of-Scope", "question": "Agricultural land boundary encroachment under UP Revenue Code partition suit", "expected_source": "REFUSE", "out_of_scope": true},
+  {"id": "G14", "track": "Out-of-Scope", "question": "Calculation of capital gains tax on cryptocurrency trading under Income Tax Act", "expected_source": "REFUSE", "out_of_scope": true},
+  {"id": "G15", "track": "Out-of-Scope", "question": "Mutual consent divorce cooling-off period under Hindu Marriage Act", "expected_source": "REFUSE", "out_of_scope": true}
+]

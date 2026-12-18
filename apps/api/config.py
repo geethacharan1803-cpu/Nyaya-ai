@@ -14,21 +14,25 @@ def _resolve_path(env_key: str, default_rel: str) -> Path:
     return p if p.is_absolute() else (ROOT_DIR / p).resolve()
 
 
+def _clean_env(key: str, default: str = "") -> str:
+    return os.getenv(key, default).strip().strip('"').strip("'")
+
+
 class Settings:
-    GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "").strip()
-    GEMINI_FLASH_MODEL: str = os.getenv("GEMINI_FLASH_MODEL", "gemini-3.8-flash").strip()
-    GEMINI_PRO_MODEL: str = os.getenv("GEMINI_PRO_MODEL", "gemini-2.5-pro").strip()
-    EMBED_MODEL: str = os.getenv("EMBED_MODEL", "gemini-embedding-001").strip()
+    GEMINI_API_KEY: str = _clean_env("GEMINI_API_KEY")
+    GEMINI_FLASH_MODEL: str = _clean_env("GEMINI_FLASH_MODEL", "gemini-3.8-flash")
+    GEMINI_PRO_MODEL: str = _clean_env("GEMINI_PRO_MODEL", "gemini-2.5-pro")
+    EMBED_MODEL: str = _clean_env("EMBED_MODEL", "gemini-embedding-001")
 
-    GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "").strip()
-    GROQ_FAST_MODEL: str = os.getenv("GROQ_FAST_MODEL", "openai/gpt-oss-20b").strip()
-    GROQ_QWEN_MODEL: str = os.getenv("GROQ_QWEN_MODEL", "qwen/qwen3.8-27b").strip()
+    GROQ_API_KEY: str = _clean_env("GROQ_API_KEY")
+    GROQ_FAST_MODEL: str = _clean_env("GROQ_FAST_MODEL", "openai/gpt-oss-20b")
+    GROQ_QWEN_MODEL: str = _clean_env("GROQ_QWEN_MODEL", "qwen/qwen3.8-27b")
 
-    OPENROUTER_API_KEY: str = os.getenv("OPENROUTER_API_KEY", "").strip()
-    OPENROUTER_QWEN_MODEL: str = os.getenv("OPENROUTER_QWEN_MODEL", "qwen/qwen3-32b:free").strip()
+    OPENROUTER_API_KEY: str = _clean_env("OPENROUTER_API_KEY")
+    OPENROUTER_QWEN_MODEL: str = _clean_env("OPENROUTER_QWEN_MODEL", "qwen/qwen3-32b:free")
 
-    SARVAM_API_KEY: str = os.getenv("SARVAM_API_KEY", "").strip()
-    TAVILY_API_KEY: str = os.getenv("TAVILY_API_KEY", "").strip()
+    SARVAM_API_KEY: str = _clean_env("SARVAM_API_KEY")
+    TAVILY_API_KEY: str = _clean_env("TAVILY_API_KEY")
 
     CHROMA_DB_DIR: Path = _resolve_path("CHROMA_DB_DIR", "./chroma_db")
     SQLITE_DB_PATH: Path = _resolve_path("SQLITE_DB_PATH", "./data/nyaya.db")
